@@ -1,0 +1,190 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FHG — Team</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#2575fc;--secondary:#6a11cb;--max-w:1100px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Poppins",sans-serif;background:#fafcff;color:#071426}
+    
+    .wrap{
+      max-width:var(--max-w);
+      margin:28px auto;
+      padding:18px
+    }
+
+    .nav-wrap{
+      position:sticky;
+      top:12px;
+      z-index:999;
+      background:linear-gradient(135deg, rgba(106,17,203,0.06), rgba(37,117,252,0.04));
+      backdrop-filter:blur(6px);
+      border-radius:10px;
+      padding:8px
+    }
+
+        nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between
+    }
+
+    .team-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:18px
+    }
+
+    .member{
+      background:white;
+      padding:16px;
+      border-radius:12px;
+      box-shadow:0 14px 40px rgba(10,20,40,0.06);
+      text-align:center;
+      transition:transform .28s
+    }
+
+    .member:hover{
+      transform:translateY(-8px)
+    }
+
+    .avatar{
+      width:120px;
+      height:120px;
+      border-radius:10px;
+      object-fit:cover;
+      margin:0 auto 10px;
+      animation:zoomIn .9s both
+    }
+
+    .role{
+      color:var(--secondary);
+      font-weight:600;
+      margin-bottom:6px
+    }
+
+        .logo{
+      width:48px;
+      height:48px;
+      border-radius:8px;
+      animation:logoFloat 8s linear infinite
+    }
+
+        .menu a{
+      margin-right:8px;
+      text-decoration:none;
+      color:#0b1726;
+      font-weight:600;
+      padding:8px 10px;
+      border-radius:8px
+    }
+
+        header.hero{
+      padding:28px;
+      border-radius:12px;
+      margin-top:16px;
+      color:white;
+      background:linear-gradient(135deg,#6a11cb,#2575fc);
+      animation:fadeInUp .8s both
+    }
+
+        .services-grid{
+          display:grid;
+          grid-template-columns:repeat(3,1fr);
+          gap:14px;
+          margin-top:18px
+        }
+
+    .service{
+      background:white;
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 14px 40px rgba(15,30,60,0.06);
+      transition:transform .25s
+    }
+
+    .service:hover{
+      transform:translateY(-8px)
+    }
+
+    .service h4{
+      color:var(--secondary)
+    }
+
+    .cta{
+      display:inline-block;
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:10px;
+      background:linear-gradient(90deg,#6a11cb,#2575fc);
+      color:white;
+      text-decoration:none;
+      font-weight:700;
+      animation:btnBounce .8s both
+    }
+
+    @media(max-width:960px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.team-grid{grid-template-columns:1fr}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @keyframes btnBounce{0%{transform:translateY(20px);opacity:0}60%{transform:translateY(-6px)}100%{transform:none;opacity:1}}
+    @keyframes logoFloat{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-wrap">
+      <nav><div style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="" style="width:48px;height:48px;border-radius:8px"><strong>FHG Team</strong></div>
+      <div class="menu">
+        <a href="index.html">Home</a> 
+        <a href="about.html">About</a> 
+        <a href="services.html">Services</a> 
+        <a href="team.html">Team</a> 
+        <a href="testimonies.html">Testimonies</a> 
+        <a href="contact.html">Contact</a>
+      </div></nav>
+    </div>
+
+    <main>
+      <h2 style="margin-top:18px">Meet the Team</h2>
+      <p style="margin:6px 0 12px 0;opacity:.9">Passionate leaders, mentors, and trainers dedicated to your growth.</p>
+
+      <section class="team-grid">
+        <article class="member">
+          <img class="avatar" src="CEO.jpg" alt="lead">
+          <div class="role">Founder & Lead</div>
+          <h4>Mr. Jagunmolu Abdulfatai</h4>
+          <p style="opacity:.85">Vision, mentorship and program leadership.</p>
+        </article>
+
+        <article class="member">
+          <img class="avatar" src="Mr Festus.jpg" alt="mentor">
+          <div class="role">Mentor</div>
+          <h4>Mr. Akindoye Festus</h4>
+          <p style="opacity:.85">Freelancing & content strategy coach.</p>
+        </article>
+
+        <article class="member">
+          <img class="avatar" src="S3.jpg" alt="operations">
+          <div class="role">Operations</div>
+          <h4>Trainer</h4>
+          <p style="opacity:.85">Program ops & community lead.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer style="margin-top:22px;padding:14px;border-radius:10px;background:linear-gradient(135deg,#6a11cb,#2575fc);color:white">© Faith Heroic Generation • <a href="contact.html" style="color:white">Get in touch</a></footer>
+  </div>
+</body>
+</html>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FHG — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#2575fc; --secondary:#6a11cb; --accent:#ffffff;
+      --muted:#eef3ff; --max-w:1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;font-family:"Poppins",system-ui,Arial; background:#f6f8ff;color:#0a1b2b;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{max-width:var(--max-w);margin:28px auto;padding:18px;}
+    /* sticky nav */
+    .nav-wrap{position:sticky;top:12px;z-index:999;background:linear-gradient(135deg, rgba(106,17,203,0.10), rgba(37,117,252,0.06));backdrop-filter:blur(6px);border-radius:12px;padding:8px;}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:54px;height:54px;border-radius:10px;display:block;object-fit:cover;animation:logoFloat 8s linear infinite}
+    .brand h1{font-size:16px;margin:0;color:var(--secondary);font-weight:700}
+    .menu{display:flex;gap:10px;align-items:center}
+    .menu a{color:#0b1220;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    .menu a:hover{background:rgba(37,117,252,0.08);transform:translateY(-3px);box-shadow:0 8px 18px rgba(37,117,252,0.08)}
+    .cta{padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--secondary),var(--primary));color:white;font-weight:700;border:0;cursor:pointer;animation:btnBounce 900ms ease both}
+    .mobile-toggle{display:none;padding:8px;border-radius:8px;background:transparent;border:0}
+    /* hero */
+    .hero{display:flex;gap:20px;align-items:center;padding:28px;border-radius:12px;margin-top:16px;background:linear-gradient(135deg,#6a11cb,#2575fc);color:white;overflow:hidden}
+    .hero .left{flex:1;animation:fadeInUp .8s ease both}
+    .hero h2{font-size:32px;margin:0 0 8px 0;line-height:1.05}
+    .hero p{margin:0 0 16px 0;opacity:.95}
+    .hero .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-light{background:rgba(255,255,255,0.14);color:white;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);cursor:pointer;transition:all .25s}
+    .btn-light:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,0.18)}
+    .hero .right{width:320px;flex-shrink:0;display:flex;justify-content:center}
+    .hero .hero-img{width:320px;height:220px;border-radius:12px;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,0.18);animation:zoomIn .9s both}
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .gallery img{width:100%;height:180px;object-fit:cover;border-radius:10px;transition:transform .35s ease;animation:zoomIn .8s both}
+    .gallery img:hover{transform:scale(1.08)}
+    /* features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .card{background:white;padding:16px;border-radius:12px;box-shadow:0 10px 30px rgba(15,30,60,0.06);transition:transform .25s,box-shadow .25s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 26px 60px rgba(15,30,60,0.12)}
+    .card h4{margin:6px 0 10px;color:var(--secondary)}
+    /* footer */
+    footer{margin-top:28px;padding:18px;border-radius:10px;background:linear-gradient(135deg,#6a11cb,#2575fc);color:white;animation:fadeIn .8s both}
+    footer .finner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    footer a{color:rgba(255,255,255,0.95);text-decoration:none}
+    /* responsive */
+    @media(max-width:940px){.gallery{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}.hero .right{width:100%}.mobile-toggle{display:block}.menu{display:none}}
+    @media(max-width:520px){.gallery{grid-template-columns:1fr}.features{grid-template-columns:1fr}.brand h1{font-size:14px}.hero h2{font-size:22px}}
+    /* animations */
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @keyframes btnBounce{0%{transform:translateY(20px);opacity:0}60%{transform:translateY(-6px)}100%{transform:none;opacity:1}}
+    @keyframes zoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+    @keyframes logoFloat{0%{transform:rotate(0deg)}50%{transform:rotate(8deg)}100%{transform:rotate(0deg)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-wrap">
+      <nav>
+        <div class="brand">
+          <img class="logo" src="logo.png" alt="FHG logo">
+          <div><h1>FAITH HEROIC GENERATION</h1><small style="color:#334155">Rising visionary leaders</small></div>
+        </div>
+
+        <div class="menu">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="team.html">Team</a>
+          <a href="testimonies.html">Testimonies</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <button class="mobile-toggle" aria-label="menu" onclick="toggleMenu()">☰</button>
+        <a class="cta" href="contact.html">Join</a>
+      </nav>
+    </div>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="left">
+          <h2>Faith Heroic Generation — Rising Visionary Leaders</h2>
+          <p>We combine spiritual formation with practical digital skills, mentorship, and pathways to sustainable income for young people.</p>
+          <div class="hero-ctas">
+            <a class="btn-light" href="about.html">Learn More</a>
+            <a class="btn-light" href="services.html">See Services</a>
+          </div>
+        </div>
+        <div class="right">
+          <img class="hero-img" src="Great Team.jpg" alt="community">
+        </div>
+      </section>
+
+      <section style="margin-top:18px">
+        <h3 style="margin:0 0 12px 0">Gallery</h3>
+        <div class="gallery">
+          <img src="CEO.jpg" alt="gallery image 1">
+          <img src="Mr Festus.jpg" alt="gallery image 2">
+          <img src="Blue Cloth.jpg" alt="gallery image 3">
+          <img src="On sit.jpg" alt="gallery image 4">
+          <img src="S3.jpg" alt="gallery image 5">
+          <img src="Great Team.jpg" alt="gallery image 6">
+        </div>
+      </section>
+
+      <section style="margin-top:22px">
+        <h3 style="margin:0 0 12px 0">What we offer</h3>
+        <div class="features">
+          <div class="card"><h4>Freelancing Training</h4><p>Hands-on skills, gig building and client care for platforms like Fiverr & Upwork.</p></div>
+          <div class="card"><h4>Network Marketing</h4><p>Ethical strategies for recurring income and personal growth.</p></div>
+          <div class="card"><h4>Mentorship</h4><p>Guidance from experienced leaders on career and faith-based growth.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="finner">
+        <div>© <strong>Faith Heroic Generation</strong> — Rising visionary leaders</div>
+        <div>Connect: <a href="https://wa.link/ly95zy" target="_blank">WhatsApp</a> • <a href="contact.html">Contact</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMenu(){
+      const m=document.querySelector('.menu');
+      m.style.display = (m.style.display==='flex') ? 'none':'flex';
+    }
+    // close mobile menu on outside click (basic)
+    document.addEventListener('click', e=>{ if(!e.target.closest('nav')){ const m=document.querySelector('.menu'); if(window.innerWidth<=940) m.style.display='none'}});
+  </script>
+</body>
+</html>
